@@ -1,0 +1,1306 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 5 >>
+endobj
+6 0 obj
+<< /Length 9930 >>
+stream
+0.070 0.170 0.360 rg
+0.00 829.89 595.28 12.00 re f
+0.060 0.140 0.300 rg
+BT /F2 15.00 Tf 1 0 0 1 75.04 775.89 Tm (QubitForge: A Zero-Dependency Rust Quantum Compiler with) Tj ET
+0.060 0.140 0.300 rg
+BT /F2 15.00 Tf 1 0 0 1 71.06 755.89 Tm (Semantics-Preserving Optimization, Stabilizer QEC Export,) Tj ET
+0.060 0.140 0.300 rg
+BT /F2 15.00 Tf 1 0 0 1 110.81 735.89 Tm (and Abstract Distributed Trapped-Ion Scheduling) Tj ET
+0.300 0.360 0.440 rg
+BT /F1 9.50 Tf 1 0 0 1 116.09 713.89 Tm (Iqbal Fachry   |   December 2026   |   Technical Research & Engineering Report) Tj ET
+0.940 0.960 0.990 rg
+0.660 0.740 0.870 RG
+0.80 w
+54.00 543.29 487.28 150.60 re B
+0.070 0.170 0.360 rg
+BT /F2 8.50 Tf 1 0 0 1 66.00 678.89 Tm (ABSTRACT) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 665.89 Tm (We present QubitForge, a modular, zero-dependency quantum compiler written in Rust that bridges quantum) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 655.29 Tm (circuit optimization, quantum error correction \(QEC\), stabilizer simulation, and abstract trapped-ion) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 644.69 Tm (hardware scheduling. The compiler owns an explicit typed Quantum Intermediate Representation \(IR\) with) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 634.09 Tm (distinct QubitId and ClbitId newtypes, source-span diagnostics, and a fixed-point pass manager whose) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 623.49 Tm (transformations are verified against an exact 8-qubit statevector simulator. QubitForge lowers circuits) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 612.89 Tm (to OpenQASM 2.0, OpenQASM 3.0 \(including classical feed-forward\), Clifford-validated Stim stabilizer) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 602.29 Tm (circuits, and vendor-neutral single- and distributed multi-QPU trapped-ion schedules modeling shuttling,) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 591.69 Tm (sympathetic cooling, and photonic interconnects. On the QEC side, we implement a native Rust 1D Union-) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 581.09 Tm (Find decoder benchmark and rotated planar surface-code Stim generators with verified stabilizer) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 570.49 Tm (commutation. Under circuit-level depolarizing noise with PyMatching MWPM \(10,000 shots per point\), we) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.20 Tf 1 0 0 1 66.00 559.89 Tm (observe a threshold crossing between p = 0.005 and p = 0.008.) Tj ET
+0.070 0.170 0.360 rg
+BT /F2 12.00 Tf 1 0 0 1 54.00 525.29 Tm (1.  Introduction) Tj ET
+0.750 0.810 0.900 RG
+0.80 w
+54.00 521.29 m 541.28 521.29 l S
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 507.29 Tm (Fault-tolerant quantum computing \(FTQC\) requires tightly integrated software stacks that) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 495.69 Tm (translate high-level quantum algorithms and QEC protocols into hardware-constrained operation) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 484.09 Tm (sequences while decoding syndrome measurements at real-time speeds. Trapped-ion architectures in) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 472.49 Tm (particular introduce unique compilation constraints: long-lived qubits inside zones enjoy high-) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 460.89 Tm (fidelity connectivity, whereas interactions across zones incur ion-shuttling latency and) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 449.29 Tm (motional heating requiring sympathetic cooling, and modular multi-QPU architectures rely on) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 437.69 Tm (photonic Bell-pair interconnects with distinct latency and fidelity trade-offs.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 422.09 Tm (QubitForge is an extensible systems-engineering and research prototype designed to explore these) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 410.49 Tm (challenges end-to-end in Rust without external crate dependencies. Rather than treating OpenQASM) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 398.89 Tm (as an internal representation, QubitForge defines its own typed IR and modular compiler) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 387.29 Tm (pipeline, separating logical semantics from physical hardware assumptions.) Tj ET
+0.120 0.220 0.400 rg
+BT /F2 10.00 Tf 1 0 0 1 54.00 368.69 Tm (Key Contributions) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 355.19 Tm (1. Typed, zero-dependency Rust compiler pipeline \(lexer, parser, AST, semantic validator, IR,) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 344.19 Tm (optimizer, and four code-generation backends\) with structured span-tracked diagnostics.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 331.19 Tm (2. Semantics-preserving optimization passes \(rotation fusion, identity elimination, inverse) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 320.19 Tm (cancellation, and opt-in CZ/SWAP basis decomposition\) verified by exact statevector) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 309.19 Tm (simulation.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 296.19 Tm (3. Native Rust 1D Union-Find decoder benchmark and rotated planar surface-code Stim) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 285.19 Tm (generators with both data-qubit and circuit-level depolarizing noise models.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 272.19 Tm (4. Vendor-neutral single-QPU and distributed multi-QPU trapped-ion abstract schedulers) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 261.19 Tm (modeling shuttling, motional heating, cooling, and photonic interconnects.) Tj ET
+0.070 0.170 0.360 rg
+BT /F2 12.00 Tf 1 0 0 1 54.00 242.19 Tm (2.  Compiler Architecture) Tj ET
+0.750 0.810 0.900 RG
+0.80 w
+54.00 238.19 m 541.28 238.19 l S
+0.140 0.160 0.200 rg
+BT /F1 8.60 Tf 1 0 0 1 54.00 224.19 Tm (The compiler core resides in src/ and consists of independent modules with explicit data-flow) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.60 Tf 1 0 0 1 54.00 212.59 Tm (boundaries. Each compilation stage emits structured diagnostic codes \(E001-E300, warnings) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.60 Tf 1 0 0 1 54.00 200.99 Tm (W201-W203\) rendered with source snippets and caret underlines. All output formatting and angle) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.60 Tf 1 0 0 1 54.00 189.39 Tm (normalization are deterministic across runs.) Tj ET
+0.80 w
+0.920 0.950 0.990 rg
+0.140 0.300 0.560 RG
+54.00 135.79 110.00 34.00 re B
+0.070 0.170 0.360 rg
+BT /F2 8.00 Tf 1 0 0 1 85.68 155.79 Tm (Quantum DSL) Tj ET
+0.300 0.360 0.440 rg
+BT /F1 7.10 Tf 1 0 0 1 82.91 144.79 Tm (.qf source text) Tj ET
+0.200 0.320 0.500 RG
+164.00 152.79 m 174.00 152.79 l S
+171.00 155.79 m 176.00 152.79 l S
+171.00 149.79 m 176.00 152.79 l S
+0.920 0.950 0.990 rg
+0.140 0.300 0.560 RG
+176.00 135.79 110.00 34.00 re B
+0.070 0.170 0.360 rg
+BT /F2 8.00 Tf 1 0 0 1 201.32 155.79 Tm (Lexer & Parser) Tj ET
+0.300 0.360 0.440 rg
+BT /F1 7.10 Tf 1 0 0 1 210.13 144.79 Tm (Tokens + AST) Tj ET
+0.200 0.320 0.500 RG
+286.00 152.79 m 296.00 152.79 l S
+293.00 155.79 m 298.00 152.79 l S
+293.00 149.79 m 298.00 152.79 l S
+0.920 0.950 0.990 rg
+0.140 0.300 0.560 RG
+298.00 135.79 110.00 34.00 re B
+0.070 0.170 0.360 rg
+BT /F2 8.00 Tf 1 0 0 1 323.32 155.79 Tm (Semantic Check) Tj ET
+0.300 0.360 0.440 rg
+BT /F1 7.10 Tf 1 0 0 1 321.69 144.79 Tm (Typed IDs / Bounds) Tj ET
+0.200 0.320 0.500 RG
+408.00 152.79 m 418.00 152.79 l S
+415.00 155.79 m 420.00 152.79 l S
+415.00 149.79 m 420.00 152.79 l S
+0.920 0.950 0.990 rg
+0.140 0.300 0.560 RG
+420.00 135.79 110.00 34.00 re B
+0.070 0.170 0.360 rg
+BT /F2 8.00 Tf 1 0 0 1 453.80 155.79 Tm (Quantum IR) Tj ET
+0.300 0.360 0.440 rg
+BT /F1 7.10 Tf 1 0 0 1 441.95 144.79 Tm (Logical Ops + Stats) Tj ET
+0.200 0.320 0.500 RG
+475.00 135.79 m 475.00 126.79 l S
+475.00 126.79 m 109.00 126.79 l S
+109.00 126.79 m 109.00 119.79 l S
+106.00 124.79 m 109.00 119.79 l S
+112.00 124.79 m 109.00 119.79 l S
+0.910 0.970 0.930 rg
+0.160 0.450 0.280 RG
+54.00 85.79 110.00 34.00 re B
+0.090 0.320 0.180 rg
+BT /F2 7.80 Tf 1 0 0 1 90.40 105.79 Tm (Optimizer) Tj ET
+0.300 0.340 0.400 rg
+BT /F1 6.90 Tf 1 0 0 1 68.43 94.79 Tm (Fusion / Cancel / Decomp) Tj ET
+0.300 0.360 0.440 RG
+164.00 102.79 m 174.00 102.79 l S
+171.00 105.79 m 176.00 102.79 l S
+171.00 99.79 m 176.00 102.79 l S
+0.970 0.950 0.910 rg
+0.580 0.420 0.160 RG
+176.00 85.79 110.00 34.00 re B
+0.400 0.260 0.060 rg
+BT /F2 7.80 Tf 1 0 0 1 197.93 105.79 Tm (OpenQASM 2.0/3.0) Tj ET
+0.300 0.340 0.400 rg
+BT /F1 6.90 Tf 1 0 0 1 203.95 94.79 Tm (Interchange + IF) Tj ET
+0.300 0.360 0.440 RG
+286.00 102.79 m 296.00 102.79 l S
+293.00 105.79 m 298.00 102.79 l S
+293.00 99.79 m 298.00 102.79 l S
+0.970 0.950 0.910 rg
+0.580 0.420 0.160 RG
+298.00 85.79 110.00 34.00 re B
+0.400 0.260 0.060 rg
+BT /F2 7.80 Tf 1 0 0 1 328.20 105.79 Tm (Stim Backend) Tj ET
+0.300 0.340 0.400 rg
+BT /F1 6.90 Tf 1 0 0 1 324.26 94.79 Tm (Clifford-Only QEC) Tj ET
+0.300 0.360 0.440 RG
+408.00 102.79 m 418.00 102.79 l S
+415.00 105.79 m 420.00 102.79 l S
+415.00 99.79 m 420.00 102.79 l S
+0.970 0.950 0.910 rg
+0.580 0.420 0.160 RG
+420.00 85.79 110.00 34.00 re B
+0.400 0.260 0.060 rg
+BT /F2 7.80 Tf 1 0 0 1 446.06 105.79 Tm (Trapped-Ion IR) Tj ET
+0.300 0.340 0.400 rg
+BT /F1 6.90 Tf 1 0 0 1 439.50 94.79 Tm (Shuttle/Cool/Photonic) Tj ET
+0.320 0.360 0.420 rg
+BT /F3 8.00 Tf 1 0 0 1 100.48 69.79 Tm (Figure 1: QubitForge compilation pipeline separating logical Quantum IR from target backends.) Tj ET
+0.800 0.840 0.890 RG
+0.50 w
+54.00 42.00 m 541.28 42.00 l S
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 54.00 30.00 Tm (QubitForge Technical Report - Zero-Dependency Rust Quantum Compiler & QEC Toolkit) Tj ET
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 499.24 30.00 Tm (Page 1 of 5) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 10639 >>
+stream
+0.240 0.280 0.340 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 789.89 Tm (DSL Summary: QubitForge accepts qubits declarations, single-qubit Pauli/Clifford/T gates \(H, X, Y,) Tj ET
+0.240 0.280 0.340 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 778.89 Tm (Z, S, SDG, T, TDG\), parameterized rotations \(RX, RY, RZ with numeric angles or pi\), two-qubit) Tj ET
+0.240 0.280 0.340 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 767.89 Tm (gates \(CNOT/CX, CZ, SWAP\), MEASURE, RESET, BARRIER, classical feed-forward \(IF c[i] == b ...\), and) Tj ET
+0.240 0.280 0.340 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 756.89 Tm (deterministic unrolled REPEAT N { ... } blocks. Unsupported instructions fail explicitly at parse) Tj ET
+0.240 0.280 0.340 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 745.89 Tm (time \(E103\) or backend emission \(E300\).) Tj ET
+0.070 0.170 0.360 rg
+BT /F2 12.00 Tf 1 0 0 1 54.00 728.89 Tm (3.  Quantum IR and Semantics-Preserving Optimization) Tj ET
+0.750 0.810 0.900 RG
+0.80 w
+54.00 724.89 m 541.28 724.89 l S
+0.140 0.160 0.200 rg
+BT /F1 8.80 Tf 1 0 0 1 54.00 710.89 Tm (QubitForge's QuantumIr stores logical qubit and classical-bit counts, an ordered vector of) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.80 Tf 1 0 0 1 54.00 699.49 Tm (Operation nodes \(Gate, Measure, Reset, Barrier\), optional ClassicalCondition metadata, logical) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.80 Tf 1 0 0 1 54.00 688.09 Tm (Connectivity constraints, and computed ASAP CircuitStats \(gate count, single- vs. two-qubit) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.80 Tf 1 0 0 1 54.00 676.69 Tm (counts, measurement count, and dependency-respecting circuit depth\). Distinct QubitId\(usize\) and) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.80 Tf 1 0 0 1 54.00 665.29 Tm (ClbitId\(usize\) newtypes prevent index confusion at compile time.) Tj ET
+0.120 0.220 0.400 rg
+BT /F2 10.00 Tf 1 0 0 1 54.00 647.89 Tm (3.1 Mathematical Justification of Optimization Passes) Tj ET
+0.100 0.200 0.360 rg
+BT /F2 8.60 Tf 1 0 0 1 54.00 634.39 Tm (Pauli Rotation Identity Elimination \(identity-elimination\):) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 623.79 Tm (For any Pauli generator P in {X, Y, Z}, R_P\(theta\) = cos\(theta/2\) I - i sin\(theta/2\) P.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 612.99 Tm (Whenever theta == 2*k*pi \(mod 2*pi, within tol = 1e-12\), R_P\(2*k*pi\) = \(-1\)^k I, which is) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 602.19 Tm (equal to the identity operator up to an unobservable global phase.) Tj ET
+0.100 0.200 0.360 rg
+BT /F2 8.60 Tf 1 0 0 1 54.00 587.89 Tm (Single-Axis Rotation Fusion \(rotation-fusion\):) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 577.29 Tm (Because P commutes with itself, consecutive same-axis rotations on the same qubit satisfy) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 566.49 Tm (R_P\(theta_1\) R_P\(theta_2\) = exp\(-i\(theta_1 + theta_2\)P/2\) = R_P\(theta_1 + theta_2\). Angles are) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 555.69 Tm (canonicalized to \(-pi, pi], and pairs summing to 0 \(mod 2*pi\) are deleted.) Tj ET
+0.100 0.200 0.360 rg
+BT /F2 8.60 Tf 1 0 0 1 54.00 541.39 Tm (Adjacent Inverse Cancellation \(adjacent-inverse-cancellation\):) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 530.79 Tm (Involutions \(H^2 = X^2 = Y^2 = Z^2 = CNOT^2 = CZ^2 = SWAP^2 = I\) and exact adjoint pairs) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 519.99 Tm (\(S*SDG = T*TDG = I\) cancel. Matching is permitted across strictly disjoint qubits because \(A) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 509.19 Tm (tensor I\)\(I tensor B\) = \(I tensor B\)\(A tensor I\). Barriers, measurements, resets, and) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 498.39 Tm (classical conditions act as strict optimization fences.) Tj ET
+0.100 0.200 0.360 rg
+BT /F2 8.60 Tf 1 0 0 1 54.00 484.09 Tm (Basis Decomposition \(basis-decompose, opt-in via --decompose\):) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 473.49 Tm (Lowers CZ\(a, b\) = \(I tensor H\) * CNOT\(a, b\) * \(I tensor H\) using H*Z*H = X, and lowers SWAP\(a,) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 64.00 462.69 Tm (b\) = CNOT\(a, b\) * CNOT\(b, a\) * CNOT\(a, b\). Conditional gates are left untouched.) Tj ET
+0.120 0.220 0.400 rg
+BT /F2 10.00 Tf 1 0 0 1 54.00 448.39 Tm (3.2 Unitary Equivalence Verification) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 434.89 Tm (To guarantee that compiler transformations preserve quantum semantics, QubitForge includes a) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 423.49 Tm (small, pure-Rust exact statevector verifier \(src/simulator/mod.rs, capped at 8 qubits to remain) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 412.09 Tm (honest about scope\). Integration tests execute each circuit before and after optimization or) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 400.69 Tm (decomposition and assert |<psi_before | psi_after>| = 1 within 1e-10, proving equivalence up to) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 389.29 Tm (global phase.) Tj ET
+0.120 0.220 0.400 rg
+BT /F2 10.00 Tf 1 0 0 1 54.00 369.89 Tm (3.3 Reproducible Compiler Benchmarks) Tj ET
+0.090 0.200 0.390 rg
+54.00 338.39 487.00 16.00 re f
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 59.00 342.39 Tm (Circuit) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 175.56 342.39 Tm (Qubits) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 224.56 342.39 Tm (Gates \(b->a\)) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 313.04 342.39 Tm (2Q Gates) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 383.06 342.39 Tm (Depth \(b->a\)) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 468.16 342.39 Tm (Avg Latency \(us\)) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 324.89 m 541.00 324.89 l S
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 59.00 327.79 Tm (bell) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 197.08 327.79 Tm (2) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 238.24 327.79 Tm (2 -> 2) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 318.24 327.79 Tm (1 -> 1) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 396.74 327.79 Tm (3 -> 3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 516.40 327.79 Tm (49.46) Tj ET
+0.950 0.960 0.980 rg
+54.00 311.39 487.00 13.50 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 311.39 m 541.00 311.39 l S
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 59.00 314.29 Tm (opt_demo) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 197.08 314.29 Tm (2) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 238.24 314.29 Tm (6 -> 2) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 318.24 314.29 Tm (1 -> 1) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 396.74 314.29 Tm (5 -> 3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 512.48 314.29 Tm (131.27) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 297.89 m 541.00 297.89 l S
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 59.00 300.79 Tm (ghz4) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 197.08 300.79 Tm (4) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 238.24 300.79 Tm (4 -> 4) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 318.24 300.79 Tm (3 -> 3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 396.74 300.79 Tm (5 -> 5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 512.48 300.79 Tm (100.82) Tj ET
+0.950 0.960 0.980 rg
+54.00 284.39 487.00 13.50 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 284.39 m 541.00 284.39 l S
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 59.00 287.29 Tm (repeat_demo) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 197.08 287.29 Tm (2) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 238.24 287.29 Tm (5 -> 5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 318.24 287.29 Tm (3 -> 3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 396.74 287.29 Tm (6 -> 6) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 516.40 287.29 Tm (95.35) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 270.89 m 541.00 270.89 l S
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 59.00 273.79 Tm (redundant_4q) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 197.08 273.79 Tm (4) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 236.28 273.79 Tm (40 -> 1) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 318.24 273.79 Tm (8 -> 0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 394.78 273.79 Tm (17 -> 2) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 512.48 273.79 Tm (313.75) Tj ET
+0.090 0.200 0.390 RG
+0.80 w
+54.00 270.89 m 541.00 270.89 l S
+0.320 0.360 0.420 rg
+BT /F3 7.80 Tf 1 0 0 1 54.00 259.89 Tm (Table 1: QubitForge compiler benchmark \(200 iterations/circuit, debug profile, openqasm2, --opt\).) Tj ET
+0.120 0.220 0.400 rg
+BT /F2 10.00 Tf 1 0 0 1 54.00 246.89 Tm (3.4 Backend Scope and Explicit Rejection) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 233.39 Tm (QubitForge strictly refuses to silently miscompile unsupported operations. OpenQASM 2.0 rejects) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 221.99 Tm (per-bit classical IF conditions \(E300\), directing users to OpenQASM 3.0. The Stim backend) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 210.59 Tm (validates that every operation belongs to the Clifford + measurement/reset subset and rejects) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 199.19 Tm (non-Clifford gates \(T, TDG, RX, RY, RZ\) so users cannot mistakenly treat a stabilizer simulator) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 187.79 Tm (as a universal statevector engine.) Tj ET
+0.120 0.220 0.400 rg
+BT /F2 10.00 Tf 1 0 0 1 54.00 168.39 Tm (3.5 Verification Summary) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 154.89 Tm (All 51 automated Rust tests \(38 unit tests + 13 integration tests\) compile cleanly under) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 143.49 Tm (RUSTFLAGS="-D warnings" and pass in under 0.2 s. Unit tests cover lexical span tracking, AST) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 132.09 Tm (parsing, semantic bounds/warnings, optimization equivalence, Stim Clifford validation, surface-) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 120.69 Tm (code stabilizer commutation \(d = 3, 5, 7\), native Union-Find decoding, and single- vs.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 54.00 109.29 Tm (distributed-QPU trapped-ion scheduling.) Tj ET
+0.800 0.840 0.890 RG
+0.50 w
+54.00 42.00 m 541.28 42.00 l S
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 54.00 30.00 Tm (QubitForge Technical Report - Zero-Dependency Rust Quantum Compiler & QEC Toolkit) Tj ET
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 499.24 30.00 Tm (Page 2 of 5) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 11311 >>
+stream
+0.070 0.170 0.360 rg
+BT /F2 12.00 Tf 1 0 0 1 54.00 783.89 Tm (4.  Quantum Error Correction & Native Union-Find Decoder) Tj ET
+0.750 0.810 0.900 RG
+0.80 w
+54.00 779.89 m 541.28 779.89 l S
+0.140 0.160 0.200 rg
+BT /F1 9.00 Tf 1 0 0 1 54.00 765.89 Tm (The src/qec/ subsystem provides three progressive layers: \(1\) a pedagogical 3-bit classical) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 9.00 Tf 1 0 0 1 54.00 753.39 Tm (bit-flip lookup decoder clearly separated from quantum fault tolerance; \(2\) Stim circuit) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 9.00 Tf 1 0 0 1 54.00 740.89 Tm (generators for multi-round bit-flip repetition codes and rotated planar surface codes) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 9.00 Tf 1 0 0 1 54.00 728.39 Tm (\(memory-Z\) with DETECTOR and OBSERVABLE_INCLUDE annotations; and \(3\) a pure-Rust 1D Union-Find) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 9.00 Tf 1 0 0 1 54.00 715.89 Tm (\(UF\) syndrome decoder with reproducible Monte Carlo latency benchmarking.) Tj ET
+0.120 0.220 0.400 rg
+BT /F2 10.00 Tf 1 0 0 1 54.00 693.39 Tm (4.1 Rotated Planar Surface Code \(Memory-Z\)) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 679.89 Tm (For odd code distance d >= 3, SurfaceCodeLayout places d^2 data qubits on an integer grid \(r,) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 667.59 Tm (c\) indexed by r*d + c. Interior corners \(1 <= r, c < d\) host weight-4 Z-stabilizers \(r + c) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 655.29 Tm (even\) and X-stabilizers \(r + c odd\). Weight-2 X-checks occupy top/bottom boundaries, while) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 642.99 Tm (weight-2 Z-checks occupy left/right boundaries, yielding \(d^2 - 1\)/2 checks of each type.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 630.69 Tm (Logical Z_L runs along the top row and logical X_L along the left column. Unit tests) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 618.39 Tm (programmatically verify for d in {3, 5, 7} that every \(Z_i, X_j\) pair has even overlap, both) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 606.09 Tm (logicals commute with all opposite-type checks, and |Z_L intersect X_L| = 1.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 585.79 Tm (Two configurable noise models are emitted via --noise-model: \(a\) data-only noise applying) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 573.49 Tm (DEPOLARIZE1\(p\) to data qubits once per round; and \(b\) circuit-level depolarizing noise) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 561.19 Tm (injecting X_ERROR\(p\) after resets and around measurements \(MR, M\), DEPOLARIZE1\(p\) on data) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 548.89 Tm (qubits and X-ancilla Hadamards, and DEPOLARIZE2\(p\) after every CNOT gate.) Tj ET
+0.120 0.220 0.400 rg
+BT /F2 10.00 Tf 1 0 0 1 54.00 524.59 Tm (4.2 Native Rust 1D Union-Find Syndrome Decoder) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 511.09 Tm (To evaluate decoding algorithms directly in Rust, src/qec/decoder.rs implements a Disjoint Set) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 498.79 Tm (Union \(DSU\) with path compression and union by rank. Triggered syndrome nodes start as odd-) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 486.49 Tm (parity clusters on a 1D chain flanked by two virtual boundary nodes that absorb parity. Active) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 474.19 Tm (odd clusters grow one frontier edge per round until all clusters are even or boundary-) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 461.89 Tm (anchored, followed by minimum-weight segment peeling. Table 2 reports measured results from a) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 449.59 Tm (deterministic Xorshift64 Monte Carlo benchmark \(data-qubit X errors only\).) Tj ET
+0.090 0.200 0.390 rg
+54.00 411.79 487.00 17.50 re f
+1.000 1.000 1.000 rg
+BT /F2 8.10 Tf 1 0 0 1 88.07 417.29 Tm (Distance d) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.10 Tf 1 0 0 1 170.07 417.29 Tm (Physical p) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.10 Tf 1 0 0 1 248.90 417.29 Tm (Logical Errors) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.10 Tf 1 0 0 1 349.73 417.29 Tm (Logical Error Rate) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.10 Tf 1 0 0 1 471.61 417.29 Tm (Avg Decode \(ns\)) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 396.79 m 541.00 396.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 401.19 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 401.19 Tm (0.010) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 305.03 401.19 Tm (1) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 401.19 Tm (0.000200) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 401.19 Tm (3,746.3) Tj ET
+0.950 0.960 0.980 rg
+54.00 381.79 487.00 15.00 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 381.79 m 541.00 381.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 386.19 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 386.19 Tm (0.030) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 301.06 386.19 Tm (15) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 386.19 Tm (0.003000) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 386.19 Tm (4,551.9) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 366.79 m 541.00 366.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 371.19 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 371.19 Tm (0.050) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 301.06 371.19 Tm (41) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 371.19 Tm (0.008200) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 371.19 Tm (5,198.5) Tj ET
+0.950 0.960 0.980 rg
+54.00 351.79 487.00 15.00 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 351.79 m 541.00 351.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 356.19 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 356.19 Tm (0.100) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 297.09 356.19 Tm (135) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 356.19 Tm (0.027000) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 356.19 Tm (5,420.6) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 336.79 m 541.00 336.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 341.19 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 341.19 Tm (0.010) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 305.03 341.19 Tm (0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 341.19 Tm (0.000000) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 341.19 Tm (8,338.3) Tj ET
+0.950 0.960 0.980 rg
+54.00 321.79 487.00 15.00 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 321.79 m 541.00 321.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 326.19 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 326.19 Tm (0.030) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 305.03 326.19 Tm (1) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 326.19 Tm (0.000200) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 326.19 Tm (4,810.8) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 306.79 m 541.00 306.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 311.19 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 311.19 Tm (0.050) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 305.03 311.19 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 311.19 Tm (0.000600) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 311.19 Tm (7,459.2) Tj ET
+0.950 0.960 0.980 rg
+54.00 291.79 487.00 15.00 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 291.79 m 541.00 291.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 296.19 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 296.19 Tm (0.100) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 301.06 296.19 Tm (38) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 296.19 Tm (0.007600) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 504.25 296.19 Tm (16,590.6) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 276.79 m 541.00 276.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 281.19 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 281.19 Tm (0.010) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 305.03 281.19 Tm (0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 281.19 Tm (0.000000) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 281.19 Tm (3,303.3) Tj ET
+0.950 0.960 0.980 rg
+54.00 261.79 487.00 15.00 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 261.79 m 541.00 261.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 266.19 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 266.19 Tm (0.030) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 305.03 266.19 Tm (0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 266.19 Tm (0.000000) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 266.19 Tm (4,136.8) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 246.79 m 541.00 246.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 251.19 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 251.19 Tm (0.050) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 305.03 251.19 Tm (0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 251.19 Tm (0.000000) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 251.19 Tm (3,432.7) Tj ET
+0.950 0.960 0.980 rg
+54.00 231.79 487.00 15.00 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 231.79 m 541.00 231.79 l S
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 127.03 236.19 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 193.16 236.19 Tm (0.100) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 301.06 236.19 Tm (18) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 395.25 236.19 Tm (0.003600) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.10 Tf 1 0 0 1 508.22 236.19 Tm (3,724.4) Tj ET
+0.090 0.200 0.390 RG
+0.80 w
+54.00 231.79 m 541.00 231.79 l S
+0.320 0.360 0.420 rg
+BT /F3 7.90 Tf 1 0 0 1 54.00 219.79 Tm (Table 2: Native Rust Union-Find 1D decoder benchmark \(shots = 5,000, seed = 42, debug build\).) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 199.79 Tm (At p = 0.050, increasing code distance from d = 3 to d = 5 reduces logical errors from 41) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 187.39 Tm (\(0.82%\) to 3 \(0.06%\), and d = 7 yields 0 errors out of 5,000 shots. At p = 0.100, error rates) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 174.99 Tm (drop monotonically from 2.70% \(d=3\) to 0.76% \(d=5\) and 0.36% \(d=7\). Average single-shot decode) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 162.59 Tm (latency in an unoptimized debug build is 3.3-16.6 us; release builds reduce allocation and) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 150.19 Tm (bounds-check overhead further. Note that this Rust decoder models 1D data-qubit X errors only,) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 137.79 Tm (not 2D space-time circuit-level decoding.) Tj ET
+0.800 0.840 0.890 RG
+0.50 w
+54.00 42.00 m 541.28 42.00 l S
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 54.00 30.00 Tm (QubitForge Technical Report - Zero-Dependency Rust Quantum Compiler & QEC Toolkit) Tj ET
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 499.24 30.00 Tm (Page 3 of 5) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 17996 >>
+stream
+0.070 0.170 0.360 rg
+BT /F2 12.00 Tf 1 0 0 1 54.00 783.89 Tm (5.  Experimental Results: Stim + PyMatching MWPM) Tj ET
+0.750 0.810 0.900 RG
+0.80 w
+54.00 779.89 m 541.28 779.89 l S
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 765.89 Tm (We evaluated QubitForge's generated Stim circuits using scripts/sweep_qec.py with real Stim) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 753.59 Tm (detector error models \(decompose_errors=True\) and PyMatching MWPM batch decoding \(10,000 Monte) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 741.29 Tm (Carlo shots per point, seed = 42, rounds = d\). Figure 2 plots the circuit-level noise sweep) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 728.99 Tm (from surface_circuit_sweep.csv, clearly exhibiting a threshold crossing.) Tj ET
+0.985 0.990 0.997 rg
+112.00 518.69 415.28 188.00 re f
+0.860 0.890 0.930 RG
+0.50 w
+112.00 518.69 m 527.28 518.69 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 91.69 516.19 Tm (0.00) Tj ET
+112.00 554.50 m 527.28 554.50 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 91.69 552.00 Tm (0.02) Tj ET
+112.00 590.31 m 527.28 590.31 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 91.69 587.81 Tm (0.04) Tj ET
+112.00 626.12 m 527.28 626.12 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 91.69 623.62 Tm (0.06) Tj ET
+112.00 661.93 m 527.28 661.93 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 91.69 659.43 Tm (0.08) Tj ET
+112.00 697.74 m 527.28 697.74 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 91.69 695.24 Tm (0.10) Tj ET
+150.45 518.69 m 150.45 706.69 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 141.51 507.69 Tm (0.001) Tj ET
+227.36 518.69 m 227.36 706.69 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 218.41 507.69 Tm (0.003) Tj ET
+304.26 518.69 m 304.26 706.69 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 295.32 507.69 Tm (0.005) Tj ET
+419.61 518.69 m 419.61 706.69 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 410.67 507.69 Tm (0.008) Tj ET
+496.52 518.69 m 496.52 706.69 l S
+0.300 0.340 0.400 rg
+BT /F4 7.30 Tf 1 0 0 1 487.58 507.69 Tm (0.010) Tj ET
+0.990 0.940 0.840 rg
+304.26 518.69 115.36 188.00 re f
+0.900 0.880 0.840 RG
+304.26 554.50 m 419.61 554.50 l S
+304.26 590.31 m 419.61 590.31 l S
+304.26 626.12 m 419.61 626.12 l S
+304.26 661.93 m 419.61 661.93 l S
+304.26 697.74 m 419.61 697.74 l S
+0.550 0.380 0.100 rg
+BT /F3 6.80 Tf 1 0 0 1 334.91 694.69 Tm (crossing region) Tj ET
+0.200 0.260 0.360 RG
+0.90 w
+112.00 518.69 415.28 188.00 re S
+0.140 0.180 0.260 rg
+BT /F2 8.20 Tf 1 0 0 1 254.45 494.69 Tm (Physical Error Probability \(p\)) Tj ET
+0.140 0.180 0.260 rg
+BT /F2 7.60 Tf 1 0 0 1 54.00 624.69 Tm (Logical) Tj ET
+0.140 0.180 0.260 rg
+BT /F2 7.60 Tf 1 0 0 1 54.00 614.69 Tm (Error) Tj ET
+0.140 0.180 0.260 rg
+BT /F2 7.60 Tf 1 0 0 1 54.00 604.69 Tm (Rate) Tj ET
+0.120 0.350 0.720 RG
+1.60 w
+150.45 520.12 m 227.36 533.55 l S
+227.36 533.55 m 304.26 550.20 l S
+304.26 550.20 m 419.61 591.56 l S
+419.61 591.56 m 496.52 624.51 l S
+0.120 0.350 0.720 rg
+153.15 520.12 m 153.15 521.61 151.94 522.82 150.45 522.82 c 148.96 522.82 147.75 521.61 147.75 520.12 c 147.75 518.63 148.96 517.42 150.45 517.42 c 151.94 517.42 153.15 518.63 153.15 520.12 c f
+230.06 533.55 m 230.06 535.04 228.85 536.25 227.36 536.25 c 225.86 536.25 224.66 535.04 224.66 533.55 c 224.66 532.06 225.86 530.85 227.36 530.85 c 228.85 530.85 230.06 532.06 230.06 533.55 c f
+306.96 550.20 m 306.96 551.69 305.75 552.90 304.26 552.90 c 302.77 552.90 301.56 551.69 301.56 550.20 c 301.56 548.71 302.77 547.50 304.26 547.50 c 305.75 547.50 306.96 548.71 306.96 550.20 c f
+422.31 591.56 m 422.31 593.05 421.11 594.26 419.61 594.26 c 418.12 594.26 416.91 593.05 416.91 591.56 c 416.91 590.07 418.12 588.86 419.61 588.86 c 421.11 588.86 422.31 590.07 422.31 591.56 c f
+499.22 624.51 m 499.22 626.00 498.01 627.21 496.52 627.21 c 495.03 627.21 493.82 626.00 493.82 624.51 c 493.82 623.02 495.03 621.81 496.52 621.81 c 498.01 621.81 499.22 623.02 499.22 624.51 c f
+0.820 0.380 0.080 RG
+1.60 w
+150.45 518.69 m 227.36 524.78 l S
+227.36 524.78 m 304.26 547.87 l S
+304.26 547.87 m 419.61 600.69 l S
+419.61 600.69 m 496.52 669.81 l S
+0.820 0.380 0.080 rg
+153.15 518.69 m 153.15 520.18 151.94 521.39 150.45 521.39 c 148.96 521.39 147.75 520.18 147.75 518.69 c 147.75 517.20 148.96 515.99 150.45 515.99 c 151.94 515.99 153.15 517.20 153.15 518.69 c f
+230.06 524.78 m 230.06 526.27 228.85 527.48 227.36 527.48 c 225.86 527.48 224.66 526.27 224.66 524.78 c 224.66 523.29 225.86 522.08 227.36 522.08 c 228.85 522.08 230.06 523.29 230.06 524.78 c f
+306.96 547.87 m 306.96 549.37 305.75 550.57 304.26 550.57 c 302.77 550.57 301.56 549.37 301.56 547.87 c 301.56 546.38 302.77 545.17 304.26 545.17 c 305.75 545.17 306.96 546.38 306.96 547.87 c f
+422.31 600.69 m 422.31 602.18 421.11 603.39 419.61 603.39 c 418.12 603.39 416.91 602.18 416.91 600.69 c 416.91 599.20 418.12 597.99 419.61 597.99 c 421.11 597.99 422.31 599.20 422.31 600.69 c f
+499.22 669.81 m 499.22 671.30 498.01 672.51 496.52 672.51 c 495.03 672.51 493.82 671.30 493.82 669.81 c 493.82 668.32 495.03 667.11 496.52 667.11 c 498.01 667.11 499.22 668.32 499.22 669.81 c f
+0.110 0.560 0.320 RG
+1.60 w
+150.45 518.87 m 227.36 522.09 l S
+227.36 522.09 m 304.26 533.01 l S
+304.26 533.01 m 419.61 608.75 l S
+419.61 608.75 m 496.52 688.79 l S
+0.110 0.560 0.320 rg
+153.15 518.87 m 153.15 520.36 151.94 521.57 150.45 521.57 c 148.96 521.57 147.75 520.36 147.75 518.87 c 147.75 517.38 148.96 516.17 150.45 516.17 c 151.94 516.17 153.15 517.38 153.15 518.87 c f
+230.06 522.09 m 230.06 523.58 228.85 524.79 227.36 524.79 c 225.86 524.79 224.66 523.58 224.66 522.09 c 224.66 520.60 225.86 519.39 227.36 519.39 c 228.85 519.39 230.06 520.60 230.06 522.09 c f
+306.96 533.01 m 306.96 534.50 305.75 535.71 304.26 535.71 c 302.77 535.71 301.56 534.50 301.56 533.01 c 301.56 531.52 302.77 530.31 304.26 530.31 c 305.75 530.31 306.96 531.52 306.96 533.01 c f
+422.31 608.75 m 422.31 610.24 421.11 611.45 419.61 611.45 c 418.12 611.45 416.91 610.24 416.91 608.75 c 416.91 607.26 418.12 606.05 419.61 606.05 c 421.11 606.05 422.31 607.26 422.31 608.75 c f
+499.22 688.79 m 499.22 690.28 498.01 691.49 496.52 691.49 c 495.03 691.49 493.82 690.28 493.82 688.79 c 493.82 687.29 495.03 686.09 496.52 686.09 c 498.01 686.09 499.22 687.29 499.22 688.79 c f
+1.000 1.000 1.000 rg
+0.750 0.800 0.870 RG
+0.60 w
+124.00 652.69 76.00 44.00 re B
+0.120 0.350 0.720 RG
+1.60 w
+131.00 685.69 m 147.00 685.69 l S
+0.120 0.350 0.720 rg
+141.30 685.69 m 141.30 686.96 140.27 687.99 139.00 687.99 c 137.73 687.99 136.70 686.96 136.70 685.69 c 136.70 684.42 137.73 683.39 139.00 683.39 c 140.27 683.39 141.30 684.42 141.30 685.69 c f
+0.140 0.180 0.240 rg
+BT /F2 7.60 Tf 1 0 0 1 153.00 683.09 Tm (d = 3) Tj ET
+0.820 0.380 0.080 RG
+1.60 w
+131.00 673.69 m 147.00 673.69 l S
+0.820 0.380 0.080 rg
+141.30 673.69 m 141.30 674.96 140.27 675.99 139.00 675.99 c 137.73 675.99 136.70 674.96 136.70 673.69 c 136.70 672.42 137.73 671.39 139.00 671.39 c 140.27 671.39 141.30 672.42 141.30 673.69 c f
+0.140 0.180 0.240 rg
+BT /F2 7.60 Tf 1 0 0 1 153.00 671.09 Tm (d = 5) Tj ET
+0.110 0.560 0.320 RG
+1.60 w
+131.00 661.69 m 147.00 661.69 l S
+0.110 0.560 0.320 rg
+141.30 661.69 m 141.30 662.96 140.27 663.99 139.00 663.99 c 137.73 663.99 136.70 662.96 136.70 661.69 c 136.70 660.42 137.73 659.39 139.00 659.39 c 140.27 659.39 141.30 660.42 141.30 661.69 c f
+0.140 0.180 0.240 rg
+BT /F2 7.60 Tf 1 0 0 1 153.00 659.09 Tm (d = 7) Tj ET
+0.320 0.360 0.420 rg
+BT /F3 7.90 Tf 1 0 0 1 88.29 480.69 Tm (Figure 2: Rotated surface code \(memory-Z\) logical error rate under circuit-level depolarizing noise.) Tj ET
+0.090 0.200 0.390 rg
+54.00 445.19 487.00 15.50 re f
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 80.83 448.69 Tm (Dist d) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 136.83 448.69 Tm (Rounds) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 204.72 448.69 Tm (Physical p) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 282.66 448.69 Tm (Errors \(10k\)) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 372.50 448.69 Tm (Logical Error Rate) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 491.69 448.69 Tm (Decode \(ms\)) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 432.59 m 541.00 432.59 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 434.59 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 434.59 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 434.59 Tm (0.0010) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 327.28 434.59 Tm (8) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 434.59 Tm (0.000800) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 513.66 434.59 Tm (17.241) Tj ET
+0.950 0.960 0.980 rg
+54.00 419.99 487.00 12.60 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 419.99 m 541.00 419.99 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 421.99 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 421.99 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 421.99 Tm (0.0030) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 323.55 421.99 Tm (83) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 421.99 Tm (0.008300) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 513.66 421.99 Tm (11.125) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 407.39 m 541.00 407.39 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 409.39 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 409.39 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 409.39 Tm (0.0050) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 319.83 409.39 Tm (176) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 409.39 Tm (0.017600) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 513.66 409.39 Tm (34.324) Tj ET
+0.950 0.960 0.980 rg
+54.00 394.79 487.00 12.60 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 394.79 m 541.00 394.79 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 396.79 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 396.79 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 396.79 Tm (0.0080) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 319.83 396.79 Tm (407) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 396.79 Tm (0.040700) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 513.66 396.79 Tm (22.051) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 382.19 m 541.00 382.19 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 384.19 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 384.19 Tm (3) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 384.19 Tm (0.0100) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 319.83 384.19 Tm (591) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 384.19 Tm (0.059100) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 513.66 384.19 Tm (34.187) Tj ET
+0.950 0.960 0.980 rg
+54.00 369.59 487.00 12.60 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 369.59 m 541.00 369.59 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 371.59 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 371.59 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 371.59 Tm (0.0010) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 327.28 371.59 Tm (0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 371.59 Tm (0.000000) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 513.66 371.59 Tm (18.988) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 356.99 m 541.00 356.99 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 358.99 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 358.99 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 358.99 Tm (0.0030) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 323.55 358.99 Tm (34) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 358.99 Tm (0.003400) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 513.66 358.99 Tm (46.478) Tj ET
+0.950 0.960 0.980 rg
+54.00 344.39 487.00 12.60 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 344.39 m 541.00 344.39 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 346.39 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 346.39 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 346.39 Tm (0.0050) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 319.83 346.39 Tm (163) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 346.39 Tm (0.016300) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 509.93 346.39 Tm (155.312) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 331.79 m 541.00 331.79 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 333.79 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 333.79 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 333.79 Tm (0.0080) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 319.83 333.79 Tm (458) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 333.79 Tm (0.045800) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 509.93 333.79 Tm (248.299) Tj ET
+0.950 0.960 0.980 rg
+54.00 319.19 487.00 12.60 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 319.19 m 541.00 319.19 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 321.19 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 321.19 Tm (5) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 321.19 Tm (0.0100) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 319.83 321.19 Tm (844) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 321.19 Tm (0.084400) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 509.93 321.19 Tm (277.464) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 306.59 m 541.00 306.59 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 308.59 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 308.59 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 308.59 Tm (0.0010) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 327.28 308.59 Tm (1) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 308.59 Tm (0.000100) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 506.21 308.59 Tm (1124.704) Tj ET
+0.950 0.960 0.980 rg
+54.00 293.99 487.00 12.60 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 293.99 m 541.00 293.99 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 295.99 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 295.99 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 295.99 Tm (0.0030) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 323.55 295.99 Tm (19) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 295.99 Tm (0.001900) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 509.93 295.99 Tm (128.862) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 281.39 m 541.00 281.39 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 283.39 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 283.39 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 283.39 Tm (0.0050) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 323.55 283.39 Tm (80) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 283.39 Tm (0.008000) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 509.93 283.39 Tm (693.741) Tj ET
+0.950 0.960 0.980 rg
+54.00 268.79 487.00 12.60 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 268.79 m 541.00 268.79 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 270.79 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 270.79 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 270.79 Tm (0.0080) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 319.83 270.79 Tm (503) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 270.79 Tm (0.050300) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 509.93 270.79 Tm (710.361) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 256.19 m 541.00 256.19 l S
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 101.28 258.19 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 157.28 258.19 Tm (7) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 222.66 258.19 Tm (0.0100) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 319.83 258.19 Tm (950) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 415.21 258.19 Tm (0.095000) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 7.60 Tf 1 0 0 1 506.21 258.19 Tm (1567.566) Tj ET
+0.090 0.200 0.390 RG
+0.80 w
+54.00 256.19 m 541.00 256.19 l S
+0.320 0.360 0.420 rg
+BT /F3 7.70 Tf 1 0 0 1 54.00 245.19 Tm (Table 3: Full Stim + PyMatching sweep from surface_circuit_sweep.csv \(noise_model=circuit, seed=42\).) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 230.19 Tm (Threshold & Latency Analysis: Below threshold \(p = 0.0030\), increasing distance reduces LER from) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 218.39 Tm (0.008300 \(d=3\) to 0.003400 \(d=5\) and 0.001900 \(d=7\). Above threshold \(p = 0.0080\), the ordering) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 206.59 Tm (inverts \(0.040700 < 0.045800 < 0.050300\), placing the empirical threshold at p approx) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 194.79 Tm (0.005-0.008 \(consistent with unoptimized CNOT ordering before hook-error tuning\). At d = 7, p =) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 182.99 Tm (0.0100, CPU PyMatching required 1567.6 ms for 10,000 shots \(~157 us/shot\), approaching the 200) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 171.19 Tm (us abstract trapped-ion 2Q gate duration. Under data-only noise \(surface_sweep.csv,) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 159.39 Tm (rep_sweep.csv\), peak LER at p = 0.0100 was 0.0032 \(surface d=3\), 0.0001 \(surface d=5\), and) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 147.59 Tm (0.0015 \(repetition d=3\), with 0 errors at d=7. The elevated latency on row d=7, p=0.0010 \(1124.7) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.40 Tf 1 0 0 1 54.00 135.79 Tm (ms\) reflects an isolated OS/cache spike.) Tj ET
+0.800 0.840 0.890 RG
+0.50 w
+54.00 42.00 m 541.28 42.00 l S
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 54.00 30.00 Tm (QubitForge Technical Report - Zero-Dependency Rust Quantum Compiler & QEC Toolkit) Tj ET
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 499.24 30.00 Tm (Page 4 of 5) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 8193 >>
+stream
+0.070 0.170 0.360 rg
+BT /F2 12.00 Tf 1 0 0 1 54.00 783.89 Tm (6.  Abstract Single- and Distributed Multi-QPU Trapped-Ion Backend) Tj ET
+0.750 0.810 0.900 RG
+0.80 w
+54.00 779.89 m 541.28 779.89 l S
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 765.89 Tm (QubitForge models trapped-ion execution using a strictly vendor-neutral abstract instruction) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 753.49 Tm (representation \(src/backend/trapped_ion.rs\) without assuming proprietary vendor ISAs or) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 741.09 Tm (hardware calibration data. Devices are parameterized by zones per QPU, qubits per zone,) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 728.69 Tm (illustrative gate durations \(1Q = 10 us, 2Q = 200 us, measure = 300 us, shuttle = 150 us/hop,) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 716.29 Tm (cooling = 120 us, photonic link = 1000 us\), motional heating per hop, and error rates \(1Q =) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 703.89 Tm (1e-4, 2Q = 3e-3, measure = 5e-3, photonic link = 2e-2\).) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 683.49 Tm (When a two-qubit gate connects qubits in different zones of the same QPU, the scheduler) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 671.09 Tm (inserts an abstract SHUTTLE and triggers sympathetic COOL once accumulated heating exceeds) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 658.69 Tm (cooling_threshold. When a gate crosses distinct QPU modules \(abstract_distributed_qccd\), it) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 646.29 Tm (emits PHOTONIC_LINK_ENTANGLE_* rather than shuttling ions across vacuum chambers. Table 4) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 633.89 Tm (compares both architectures on examples/ghz4.qf \(4-qubit GHZ state\).) Tj ET
+0.090 0.200 0.390 rg
+54.00 595.99 487.00 17.50 re f
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 59.00 601.49 Tm (Backend Model) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 221.88 601.49 Tm (Duration \(us\)) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 297.88 601.49 Tm (Est. Fidelity) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 377.08 601.49 Tm (Shuttles) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 437.80 601.49 Tm (Cools) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 8.00 Tf 1 0 0 1 476.64 601.49 Tm (Photonic Links) Tj ET
+0.840 0.870 0.910 RG
+0.40 w
+54.00 580.99 m 541.00 580.99 l S
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 59.00 585.39 Tm (abstract-linear-qccd-v0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 253.48 585.39 Tm (1450.0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 321.64 585.39 Tm (0.971257) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 407.08 585.39 Tm (2) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 455.08 585.39 Tm (2) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 532.08 585.39 Tm (0) Tj ET
+0.950 0.960 0.980 rg
+54.00 565.99 487.00 15.00 re f
+0.840 0.870 0.910 RG
+0.40 w
+54.00 565.99 m 541.00 565.99 l S
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 59.00 570.39 Tm (abstract-distributed-qccd-v0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 253.48 570.39 Tm (1710.0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 321.64 570.39 Tm (0.954696) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 407.08 570.39 Tm (0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 455.08 570.39 Tm (0) Tj ET
+0.100 0.120 0.160 rg
+BT /F4 8.00 Tf 1 0 0 1 532.08 570.39 Tm (1) Tj ET
+0.090 0.200 0.390 RG
+0.80 w
+54.00 565.99 m 541.00 565.99 l S
+0.320 0.360 0.420 rg
+BT /F3 7.80 Tf 1 0 0 1 54.00 553.99 Tm (Table 4: Comparison of single-QPU vs. distributed multi-QPU scheduling on examples/ghz4.qf \(illustrative params\).) Tj ET
+0.070 0.170 0.360 rg
+BT /F2 12.00 Tf 1 0 0 1 54.00 533.99 Tm (7.  Limitations and Future Work) Tj ET
+0.750 0.810 0.900 RG
+0.80 w
+54.00 529.99 m 541.28 529.99 l S
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 515.99 Tm (- Hook-error-optimal CNOT ordering: Current surface-code circuits iterate stabilizers in) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 504.19 Tm (fixed row-major order; optimizing N/Z-order schedules should push the circuit-level) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 492.39 Tm (threshold closer to ~0.009-0.01.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 476.59 Tm (- 2D Rust decoders: Extending src/qec/decoder.rs from 1D repetition chains to full 2D space-) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 464.79 Tm (time surface-code Union-Find and Belief Propagation \(BP\) decoders with release-mode latency) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 452.99 Tm (profiling.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 437.19 Tm (- Hardware-aware routing & FTQC lowering: Adding congestion-aware ion routing, qubit) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 425.39 Tm (swapping/allocation heuristics, transversal logical gate lowering, magic-state preparation) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 413.59 Tm (schedules, and FTQC resource estimation.) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 397.79 Tm (- Live hardware validation: Compiling OpenQASM 2.0/3.0 outputs through Qiskit or cloud) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.70 Tf 1 0 0 1 58.00 385.99 Tm (trapped-ion providers once real device specifications and access are available.) Tj ET
+0.070 0.170 0.360 rg
+BT /F2 12.00 Tf 1 0 0 1 54.00 362.19 Tm (8.  Conclusion) Tj ET
+0.750 0.810 0.900 RG
+0.80 w
+54.00 358.19 m 541.28 358.19 l S
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 344.19 Tm (QubitForge demonstrates how strong Rust systems engineering, explicit intermediate) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 331.79 Tm (representations, and mathematically grounded optimization passes can integrate cleanly with) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 319.39 Tm (modern QEC simulation and modular trapped-ion architecture modeling. All code, benchmarks, and) Tj ET
+0.140 0.160 0.200 rg
+BT /F1 8.90 Tf 1 0 0 1 54.00 306.99 Tm (experimental CSV artifacts are self-contained and reproducible.) Tj ET
+0.070 0.170 0.360 rg
+BT /F2 12.00 Tf 1 0 0 1 54.00 280.59 Tm (References  ) Tj ET
+0.750 0.810 0.900 RG
+0.80 w
+54.00 276.59 m 541.28 276.59 l S
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 262.59 Tm ([1] A. W. Cross et al., "OpenQASM 3: A broader and deeper quantum assembly language," ACM Trans.) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 251.19 Tm (Quantum Comput., 2022.) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 236.79 Tm ([2] C. Gidney, "Stim: a fast stabilizer circuit simulator," Quantum 5, 497 \(2021\).) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 222.39 Tm ([3] O. Higgott and C. Gidney, "Sparse Blossom: correcting a million errors per core second with) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 210.99 Tm (minimum-weight matching," arXiv:2303.15933 \(2023\).) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 196.59 Tm ([4] N. Delfosse and N. H. Nickerson, "Almost-linear time decoding algorithm for topological) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 185.19 Tm (codes," Quantum 5, 595 \(2021\).) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 170.79 Tm ([5] A. G. Fowler, M. Mariantoni, J. M. Martinis, and A. N. Cleland, "Surface codes: Towards) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 159.39 Tm (practical large-scale quantum computation," Phys. Rev. A 86, 032324 \(2012\).) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 144.99 Tm ([6] D. Kielpinski, C. Monroe, and D. J. Wineland, "Architecture for a large-scale ion-trap) Tj ET
+0.200 0.230 0.280 rg
+BT /F1 8.20 Tf 1 0 0 1 54.00 133.59 Tm (quantum computer," Nature 417, 709-711 \(2002\).) Tj ET
+0.800 0.840 0.890 RG
+0.50 w
+54.00 42.00 m 541.28 42.00 l S
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 54.00 30.00 Tm (QubitForge Technical Report - Zero-Dependency Rust Quantum Compiler & QEC Toolkit) Tj ET
+0.420 0.460 0.520 rg
+BT /F1 7.80 Tf 1 0 0 1 499.24 30.00 Tm (Page 5 of 5) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000319 00000 n 
+0000000414 00000 n 
+0000000498 00000 n 
+0000010480 00000 n 
+0000010642 00000 n 
+0000021334 00000 n 
+0000021496 00000 n 
+0000032861 00000 n 
+0000033025 00000 n 
+0000051075 00000 n 
+0000051239 00000 n 
+0000059485 00000 n 
+0000059649 00000 n 
+trailer
+<< /Size 17 /Root 16 0 R >>
+startxref
+59699
+%%EOF

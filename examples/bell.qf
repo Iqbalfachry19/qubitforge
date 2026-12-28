@@ -1,0 +1,6 @@
+# Prepare a two-qubit Bell state and measure both qubits.
+qubits 2
+H 0
+CNOT 0 1
+MEASURE 0
+MEASURE 1

@@ -1,0 +1,10 @@
+# Parameterized rotation and cancellation example.
+qubits 2
+RX(0.5) 0
+RX(0.5) 0
+H 1
+H 1
+RZ(0.0) 1
+CNOT 0 1
+MEASURE 0
+MEASURE 1

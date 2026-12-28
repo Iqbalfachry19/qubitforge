@@ -1,0 +1,7 @@
+# Classical feed-forward example (target: OpenQASM 3.0).
+qubits 2
+H 0
+CNOT 0 1
+MEASURE 0
+IF c[0] == 1 X 1
+MEASURE 1

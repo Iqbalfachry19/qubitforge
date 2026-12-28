@@ -1,0 +1,8 @@
+[package]
+name = "qubitforge"
+version = "0.1.0"
+edition = "2021"
+description = "A tiny Rust-based quantum circuit compiler and repetition-code decoder"
+license = "MIT"
+
+[dependencies]
